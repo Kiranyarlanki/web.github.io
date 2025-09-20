@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-calculator"></i>
+                <span>Advanced Calculator</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="basic.html" class="nav-link" id="basicLink">
+                    <i class="fas fa-calculator"></i>
+                    <span>Basic</span>
+                </a>
+                <a href="scientific.html" class="nav-link" id="scientificLink">
+                    <i class="fas fa-flask"></i>
+                    <span>Scientific</span>
+                </a>
+                <div class="nav-divider"></div>
+                <button id="navThemeToggle" class="nav-btn" title="Toggle Theme" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="navThemeIcon"></i>
+                </button>
+                <a href="settings.html" class="nav-btn" title="Settings" id="settingsLink">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <button id="logoutBtn" class="nav-btn" title="Logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <div class="nav-auth" id="navAuth">
+                    <a href="login.html" class="nav-btn login-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </a>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">
+                <i class="fas fa-calculator"></i>
+                Advanced Calculator Suite
+            </h1>
+            <p class="hero-subtitle">Your comprehensive mathematical companion for all calculations</p>
+        </section>
+
+        <!-- Calculator Cards -->
+        <section class="calculator-cards">
+            <div class="calculator-card" onclick="navigateToCalculator('basic')">
+                <div class="card-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="card-title">Basic Calculator</h3>
+                <p class="card-description">Perfect for everyday calculations with essential arithmetic operations</p>
+                <div class="card-features">
+                    <span class="feature-tag">
+                        <i class="fas fa-plus"></i>
+                        Addition & Subtraction
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-times"></i>
+                        Multiplication & Division
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-memory"></i>
+                        Memory Functions
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-history"></i>
+                        Calculation History
+                    </span>
+                </div>
+                <button class="card-button">
+                    <i class="fas fa-arrow-right"></i>
+                    Start Calculating
+                </button>
+            </div>
+
+            <div class="calculator-card" onclick="navigateToCalculator('scientific')">
+                <div class="card-icon scientific">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 class="card-title">Scientific Calculator</h3>
+                <p class="card-description">Advanced mathematical functions for scientific calculations</p>
+                <div class="card-features">
+                    <span class="feature-tag">
+                        <i class="fas fa-square-root-alt"></i>
+                        Trigonometric Functions
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-superscript"></i>
+                        Logarithms & Powers
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-pi"></i>
+                        Constants & More
+                    </span>
+                    <span class="feature-tag">
+                        <i class="fas fa-angle-right"></i>
+                        Angle Modes
+                    </span>
+                </div>
+                <button class="card-button scientific">
+                    <i class="fas fa-arrow-right"></i>
+                    Advanced Mode
+                </button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="features-title">Why Choose Our Calculator?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Lightning Fast</h4>
+                    <p>Instant calculations with optimized performance for complex operations</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4>Calculation History</h4>
+                    <p>Keep track of all your calculations with our comprehensive history feature</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h4>Keyboard Support</h4>
+                    <p>Full keyboard shortcuts support for faster input and navigation</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4>Beautiful Themes</h4>
+                    <p>Choose between dark and light themes to match your preference</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">About</a>
+                <a href="#" class="footer-link">Privacy</a>
+                <a href="#" class="footer-link">Terms</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+            <p>&copy; 2024 Advanced Calculator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize theme and authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('calculatorTheme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            updateAuthUI();
+            setupProtectedLinks();
+        });
+
+        function updateAuthUI() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const loginBtn = document.getElementById('loginBtn');
+            const userMenu = document.getElementById('userMenu');
+            const userName = document.getElementById('userName');
+            
+            if (isLoggedIn) {
+                loginBtn.style.display = 'none';
+                userMenu.style.display = 'flex';
+                
+                const storedName = localStorage.getItem('userName') || 'User';
+                userName.textContent = storedName;
+            } else {
+                loginBtn.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+
+        function navigateToCalculator(type) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                if (confirm('Please login to access the calculator. Would you like to login now?')) {
+                    window.location.href = 'login.html';
+                }
+                return;
+            }
+            
+            if (type === 'basic') {
+                window.location.href = 'basic.html';
+            } else if (type === 'scientific') {
+                window.location.href = 'scientific.html';
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('rememberUser');
+                updateAuthUI();
+                alert('You have been logged out successfully.');
+            }
+        }
+
+        function setupProtectedLinks() {
+            const protectedLinks = ['basicLink', 'scientificLink', 'settingsLink'];
+            
+            protectedLinks.forEach(linkId => {
+                const link = document.getElementById(linkId);
+                if (link) {
+                    link.addEventListener('click', function(e) {
+                        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                        
+                        if (!isLoggedIn) {
+                            e.preventDefault();
+                            if (confirm('Please login to access this feature. Would you like to login now?')) {
+                                window.location.href = 'login.html';
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('calculatorTheme', newTheme);
+            const themeIcon = document.getElementById('navThemeIcon');
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+    </script>
+</body>
+</html>

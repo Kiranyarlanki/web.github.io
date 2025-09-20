@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-calculator"></i>
+                <span>Calculator</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="basic.html" class="nav-link">
+                    <i class="fas fa-calculator"></i>
+                    <span>Basic</span>
+                </a>
+                <a href="scientific.html" class="nav-link active">
+                    <i class="fas fa-flask"></i>
+                    <span>Scientific</span>
+                </a>
+                <div class="nav-divider"></div>
+                <button id="navThemeToggle" class="nav-btn" title="Toggle Theme" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="navThemeIcon"></i>
+                </button>
+                <a href="settings.html" class="nav-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <button id="logoutBtn" class="nav-btn" title="Logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="hero-section">
+            <h1 class="hero-title">
+                <i class="fas fa-flask"></i>
+                Scientific Calculator
+            </h1>
+            <p class="hero-subtitle">Advanced mathematical functions for scientific calculations</p>
+        </div>
+
+        <main class="calculator-page-container">
+            <div class="calculator-container">
+                <div class="calculator-display">
+                    <div class="memory-indicator" id="memoryIndicator">
+                        <i class="fas fa-memory"></i> M
+                    </div>
+                    <div class="angle-mode" id="angleMode">DEG</div>
+                    <div class="previous-operand" data-previous-operand></div>
+                    <div class="current-operand" data-current-operand>0</div>
+                </div>
+                
+                <div class="calculator-grid scientific">
+                    <button class="calculator-btn clear" data-all-clear>AC</button>
+                    <button class="calculator-btn clear" data-delete>⌫</button>
+                    <button class="calculator-btn" data-memory-clear>MC</button>
+                    <button class="calculator-btn" data-memory-recall>MR</button>
+                    <button class="calculator-btn operator" data-operation>÷</button>
+                    
+                    <button class="calculator-btn" data-function="sin">sin</button>
+                    <button class="calculator-btn" data-function="cos">cos</button>
+                    <button class="calculator-btn" data-function="tan">tan</button>
+                    <button class="calculator-btn" data-function="log">log</button>
+                    <button class="calculator-btn" data-function="ln">ln</button>
+                    
+                    <button class="calculator-btn" data-number>7</button>
+                    <button class="calculator-btn" data-number>8</button>
+                    <button class="calculator-btn" data-number>9</button>
+                    <button class="calculator-btn operator" data-operation>×</button>
+                    <button class="calculator-btn" data-function="sqrt">√</button>
+                    
+                    <button class="calculator-btn" data-number>4</button>
+                    <button class="calculator-btn" data-number>5</button>
+                    <button class="calculator-btn" data-number>6</button>
+                    <button class="calculator-btn operator" data-operation>-</button>
+                    <button class="calculator-btn" data-function="power">x²</button>
+                    
+                    <button class="calculator-btn" data-number>1</button>
+                    <button class="calculator-btn" data-number>2</button>
+                    <button class="calculator-btn" data-number>3</button>
+                    <button class="calculator-btn operator" data-operation>+</button>
+                    <button class="calculator-btn" data-function="factorial">x!</button>
+                    
+                    <button class="calculator-btn" data-number>0</button>
+                    <button class="calculator-btn" data-number>.</button>
+                    <button class="calculator-btn" data-constant="pi">π</button>
+                    <button class="calculator-btn" data-constant="e">e</button>
+                    <button class="calculator-btn equals" data-equals>=</button>
+                </div>
+                
+                <div class="calculator-controls">
+                    <button class="control-btn" id="historyToggle">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                    <button class="control-btn" id="angleModeToggle">
+                        <i class="fas fa-angle-right"></i> <span id="angleModeText">DEG</span>
+                    </button>
+                    <button class="control-btn" id="themeToggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> History</h3>
+                    <button class="clear-history-btn" id="clearHistory">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="no-history">No calculations yet</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <h2 class="features-title">Scientific Calculator Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h4>Trigonometric Functions</h4>
+                    <p>Sin, cos, tan and their inverse functions</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-superscript"></i>
+                    </div>
+                    <h4>Logarithmic Functions</h4>
+                    <p>Natural log, common log, and exponential functions</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-pi"></i>
+                    </div>
+                    <h4>Mathematical Constants</h4>
+                    <p>Pi (π) and Euler's number (e) built-in</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-brackets-curly"></i>
+                    </div>
+                    <h4>Advanced Operations</h4>
+                    <p>Power functions, square root, factorial, and parentheses</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-angle-right"></i>
+                    </div>
+                    <h4>Angle Modes</h4>
+                    <p>Switch between degrees and radians</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <h4>Memory Functions</h4>
+                    <p>Store and recall complex calculations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Advanced Calculator Suite. Built with modern web technologies.</p>
+            <div class="footer-links">
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="basic.html" class="footer-link">Basic</a>
+                <a href="settings.html" class="footer-link">Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator-core.js"></script>
+    <script>
+        // Check authentication
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Initialize calculator
+        let calculator;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize calculator with proper elements
+            const previousOperandElement = document.querySelector('.previous-operand');
+            const currentOperandElement = document.querySelector('.current-operand');
+            
+            calculator = new AdvancedCalculator(previousOperandElement, currentOperandElement);
+            
+            // Initialize calculator functionality
+            initializeCalculator(calculator, true);
+            
+            // Initialize theme
+            initializeTheme();
+            
+            // Initialize history functionality
+            initializeHistory();
+            
+            // Initialize angle mode
+            initializeAngleMode();
+            
+            // Update memory indicator
+            updateMemoryIndicator();
+        });
+
+        function initializeHistory() {
+            const historyToggle = document.getElementById('historyToggle');
+            const historyPanel = document.getElementById('historyPanel');
+            const clearHistoryBtn = document.getElementById('clearHistory');
+            
+            if (historyToggle) {
+                historyToggle.addEventListener('click', function() {
+                    if (historyPanel.style.display === 'none' || !historyPanel.style.display) {
+                        historyPanel.style.display = 'block';
+                        calculator.updateHistoryDisplay();
+                    } else {
+                        historyPanel.style.display = 'none';
+                    }
+                });
+            }
+            
+            if (clearHistoryBtn) {
+                clearHistoryBtn.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to clear all calculation history?')) {
+                        calculator.clearHistory();
+                    }
+                });
+            }
+        }
+
+        function initializeAngleMode() {
+            const angleModeBtn = document.getElementById('angleModeToggle');
+            const angleDisplay = document.getElementById('angleModeText');
+            
+            if (angleModeBtn) {
+                angleModeBtn.addEventListener('click', function() {
+                    calculator.toggleAngleMode();
+                    const currentMode = calculator.angleMode;
+                    angleModeBtn.textContent = currentMode.toUpperCase();
+                    if (angleDisplay) {
+                        angleDisplay.textContent = currentMode.toUpperCase();
+                    }
+                });
+            }
+        }
+
+        function updateMemoryIndicator() {
+            const memoryIndicator = document.getElementById('memoryIndicator');
+            if (memoryIndicator && calculator) {
+                if (calculator.memory !== 0) {
+                    memoryIndicator.classList.add('show');
+                } else {
+                    memoryIndicator.classList.remove('show');
+                }
+            }
+        }
+
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('calculatorTheme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('calculatorTheme', newTheme);
+            
+            const themeIcon = document.getElementById('themeIcon');
+            const navThemeIcon = document.getElementById('navThemeIcon');
+            if (themeIcon) {
+                themeIcon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            if (navThemeIcon) {
+                navThemeIcon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

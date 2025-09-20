@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Advanced Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-calculator"></i>
+                <span>Advanced Calculator</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="auth-container">
+        <div class="auth-layout">
+            <!-- Calculator Image Section -->
+            <div class="auth-image-section">
+                <div class="calculator-illustration">
+                    <div class="calculator-device">
+                        <div class="calculator-screen">
+                            <div class="screen-content">
+                                <div class="screen-line">2 + 2 =</div>
+                                <div class="screen-result">4</div>
+                            </div>
+                        </div>
+                        <div class="calculator-buttons">
+                            <div class="button-row">
+                                <div class="calc-btn">C</div>
+                                <div class="calc-btn">±</div>
+                                <div class="calc-btn">%</div>
+                                <div class="calc-btn operator">÷</div>
+                            </div>
+                            <div class="button-row">
+                                <div class="calc-btn">7</div>
+                                <div class="calc-btn">8</div>
+                                <div class="calc-btn">9</div>
+                                <div class="calc-btn operator">×</div>
+                            </div>
+                            <div class="button-row">
+                                <div class="calc-btn">4</div>
+                                <div class="calc-btn">5</div>
+                                <div class="calc-btn">6</div>
+                                <div class="calc-btn operator">-</div>
+                            </div>
+                            <div class="button-row">
+                                <div class="calc-btn">1</div>
+                                <div class="calc-btn">2</div>
+                                <div class="calc-btn">3</div>
+                                <div class="calc-btn operator">+</div>
+                            </div>
+                            <div class="button-row">
+                                <div class="calc-btn zero">0</div>
+                                <div class="calc-btn">.</div>
+                                <div class="calc-btn equals">=</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-elements">
+                        <div class="floating-icon" style="top: 20%; left: 10%;">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="floating-icon" style="top: 60%; right: 15%;">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="floating-icon" style="bottom: 30%; left: 20%;">
+                            <i class="fas fa-square-root-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-image-content">
+                    <h2>Welcome to Advanced Calculator</h2>
+                    <p>Your comprehensive mathematical companion for all calculations</p>
+                    <div class="feature-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-calculator"></i>
+                            <span>Basic & Scientific Modes</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-history"></i>
+                            <span>Calculation History</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-palette"></i>
+                            <span>Beautiful Themes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Form Section -->
+            <div class="auth-form-section">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to access your calculator</p>
+                    </div>
+
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="Enter your email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="password" name="password" required 
+                                       placeholder="Enter your password">
+                                <button type="button" class="password-toggle" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="passwordIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe" name="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="auth-btn primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="register.html" class="auth-link">Sign up here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Advanced Calculator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('calculatorTheme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            // Check if user is already logged in
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'index.html';
+            }
+            
+            // Load remembered user if exists
+            if (localStorage.getItem('rememberUser') === 'true') {
+                const savedEmail = localStorage.getItem('userEmail');
+                if (savedEmail) {
+                    document.getElementById('email').value = savedEmail;
+                    document.getElementById('rememberMe').checked = true;
+                }
+            }
+
+            // Add animation to calculator illustration
+            animateCalculator();
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Basic validation
+            if (!email.trim() || !password.trim()) {
+                showMessage('Please enter both email and password.', 'error');
+                return;
+            }
+            
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            // Password length validation
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            
+            // Check only registered users
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const registeredUser = registeredUsers.find(user => 
+                user.email.toLowerCase() === email.toLowerCase() && 
+                user.password === password
+            );
+            
+            if (!registeredUser) {
+                showMessage('Invalid email or password. Please check your credentials or sign up for a new account.', 'error');
+                return;
+            }
+            
+            // Registered user login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', registeredUser.email);
+            localStorage.setItem('userName', registeredUser.fullName);
+            localStorage.setItem('loginTime', new Date().toISOString());
+            localStorage.setItem('accountType', 'registered');
+            
+            if (rememberMe) {
+                localStorage.setItem('rememberUser', 'true');
+            } else {
+                localStorage.removeItem('rememberUser');
+            }
+            
+            showMessage(`Welcome back, ${registeredUser.fullName}! Redirecting...`, 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+
+        function fillDemoCredentials(email, password) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+        }
+
+        function showMessage(message, type) {
+            // Remove existing messages
+            const existingMsg = document.querySelector('.auth-message');
+            if (existingMsg) {
+                existingMsg.remove();
+            }
+            
+            // Create new message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `auth-message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Insert message
+            const form = document.getElementById('loginForm');
+            form.parentNode.insertBefore(messageDiv, form);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.className = 'fas fa-eye';
+            }
+        }
+
+        function animateCalculator() {
+            const floatingIcons = document.querySelectorAll('.floating-icon');
+            floatingIcons.forEach((icon, index) => {
+                icon.style.animationDelay = `${index * 0.5}s`;
+            });
+        }
+    </script>
+</body>
+</html>
